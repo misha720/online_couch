@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Фото профиля</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Ubuntu:wght@300;400;500;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body class="auth-page">
+
+<div class="auth-card">
+  <div class="auth-card__header">
+    <h1 class="auth-card__title">Фото профиля</h1>
+    <p class="auth-card__subtitle">Выберите фото, чтобы завершить настройку профиля.</p>
+  </div>
+
+  <form class="auth-form" id="signUpPhotoForm" novalidate>
+    <div class="photo-upload">
+      <div class="photo-upload__preview" id="photoPreview">
+        <img id="photoPreviewImg" src="src/no_photo.png" alt="Предпросмотр">
+      </div>
+
+      <label class="photo-upload__btn" for="photoInput">Выбрать фото</label>
+      <input type="file" id="photoInput" accept="image/*" hidden>
+
+      <p class="photo-upload__hint">JPG, PNG или WEBP, до 5 МБ</p>
+    </div>
+
+    <p class="auth-form__error" id="photoError" role="alert"></p>
+
+    <button type="submit" class="auth-form__submit">Далее</button>
+  </form>
+
+  <p class="auth-card__footer">
+    <button type="button" class="auth-card__link auth-card__skip" id="skipPhotoBtn">Пропустить</button>
+  </p>
+</div>
+
+<script src="script.js?v=6"></script>
+</body>
+</html>

@@ -1,0 +1,343 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Профиль клиента</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Ubuntu:wght@300;400;500;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body class="client-profile-page">
+
+<main class="client-profile-page__main">
+
+  <!-- Верхняя кнопка «назад» -->
+  <div class="client-profile-topbar">
+    <a href="clients.html" class="client-profile-back" aria-label="Назад">
+      <img width="20" height="20" src="src/arrow.png" alt="water"/>
+    </a>
+    <button type="button" class="client-profile-delete" id="clientDeleteBtn" aria-label="Удалить клиента">
+      <img width="20" height="20" src="src/trash.png" alt="water"/>
+    </button>
+  </div>
+
+  <!-- Верхний блок с фото/именем -->
+  <section class="client-profile-head">
+    <label for="clientProfilePhotoInput" class="client-profile-head__avatar" id="clientProfilePhotoPreview">
+      <img id="clientProfileAvatar" src="src/no_photo.png" alt="Фото клиента">
+    </label>
+    <input type="file" id="clientProfilePhotoInput" accept="image/*" hidden>
+
+    <h1 class="client-profile-head__name" id="clientProfileName">Клиент</h1>
+    <p class="client-profile-head__meta" id="clientProfileMeta"></p>
+
+    <div class="client-profile-head__buttons">
+      <button type="button" class="client-profile-head__toggle" id="clientProfileToggle" aria-label="Развернуть поля">
+        <img width="20" height="20" style="transform: rotate(270deg);" src="src/edit.png" alt="water"/>
+      </button>
+
+      <button type="button" class="client-profile-head__chat" id="openChatBtn" aria-label="Развернуть поля">
+        <img width="20" height="20" src="src/chats.png" alt="water"/>
+      </button>
+
+
+    </div>
+
+  </section>
+
+  <!-- Разворачиваемые поля -->
+  <section class="client-profile-fields" id="clientProfileFields" hidden>
+    <div class="profile-list">
+      <button type="button" class="profile-row" data-field="gender" data-type="select">
+        <span class="profile-row__label">Пол</span>
+        <span class="profile-row__value" id="clientGenderValue">—</span>
+      </button>
+
+      <button type="button" class="profile-row" data-field="age" data-type="number">
+        <span class="profile-row__label">Возраст</span>
+        <span class="profile-row__value" id="clientAgeValue">—</span>
+      </button>
+
+      <button type="button" class="profile-row" data-field="height" data-type="number">
+        <span class="profile-row__label">Рост</span>
+        <span class="profile-row__value" id="clientHeightValue">—</span>
+      </button>
+
+      <button type="button" class="profile-row" data-field="purpose" data-type="select">
+        <span class="profile-row__label">Цель</span>
+        <span class="profile-row__value" id="clientPurposeValue">—</span>
+      </button>
+
+      <button type="button" class="profile-row" data-field="phone" data-type="phone">
+        <span class="profile-row__label">Номер телефона</span>
+        <span class="profile-row__value" id="clientPhoneValue">—</span>
+      </button>
+
+      <button type="button" class="profile-row" data-field="social" data-type="text">
+        <span class="profile-row__label">Соц. сеть</span>
+        <span class="profile-row__value" id="clientSocialValue">—</span>
+      </button>
+
+      <button type="button" class="profile-row" data-field="weight" data-type="number">
+        <span class="profile-row__label">Вес (кг)</span>
+        <span class="profile-row__value" id="clientWeightValue">—</span>
+      </button>
+    </div>
+  </section>
+  <!-- Заявки на запись -->
+  <section class="booking-section" id="clientBookingSection" hidden>
+    <h2 class="booking-section__title">Новая бронь</h2>
+    <div class="booking-card" id="clientBookingCard">
+      <label class="visit-field">
+        <span class="visit-field__label">Дата</span>
+        <input type="date" class="visit-field__input" id="bookingEditDate">
+      </label>
+      <label class="visit-field">
+        <span class="visit-field__label">Время</span>
+        <input type="time" class="visit-field__input" id="bookingEditTime">
+      </label>
+      <div class="booking-card__actions">
+        <button type="button" class="booking-card__btn booking-card__btn--approve" id="bookingApproveBtn">Одобрить</button>
+        <button type="button" class="booking-card__btn booking-card__btn--reject" id="bookingRejectBtn">Отказаться</button>
+      </div>
+    </div>
+  </section>
+  <!-- Замеры -->
+  <section class="metering-block-section" id="clientMeteringSection">
+    <h2 class="metering-block-section__title">Замеры</h2>
+
+    <div class="metering-block" id="clientMeteringBlock">
+      <div class="metering-block__head">
+        <span class="metering-block__name" id="meteringCurrentLabel">Талия</span>
+        <span class="metering-block__date" id="meteringLastDate"></span>
+      </div>
+      <div class="metering-block__value-row">
+        <span class="metering-block__value" id="meteringLastValue">—</span>
+        <span class="metering-block__unit" id="meteringLastUnit">см</span>
+        <span class="metering-block__delta" id="meteringDelta"></span>
+      </div>
+
+      <div class="metering-block__chart" id="meteringChart"></div>
+
+      <div class="metering-block__list" id="meteringList"></div>
+
+      <button type="button" class="metering-block__btn" id="meteringOpenBtn">Записать замеры</button>
+    </div>
+  </section>
+
+  <!-- Активные абонименты -->
+  <section class="subscriptions" id="activeSubs">
+    <h2 class="subscriptions__title">Активные</h2>
+    <div class="subscriptions__list" id="activeSubsList"></div>
+  </section>
+
+  <!-- Закончившиеся абонименты -->
+  <section class="subscriptions" id="endedSubs">
+    <h2 class="subscriptions__title">Закончились</h2>
+    <div class="subscriptions__list" id="endedSubsList"></div>
+  </section>
+
+  <div class="client-profile-actions">
+    <button type="button" class="client-profile-action" id="newSubscriptionBtn">Новый абонимент</button>
+<!--    <button type="button" class="client-profile-action client-profile-action&#45;&#45;red" id="openChatBtn">Открыть чат</button>-->
+  </div>
+
+</main>
+
+<!-- Модальное окно редактирования поля -->
+<div class="modal" id="clientFieldModal" hidden>
+  <div class="modal__overlay" id="clientFieldModalOverlay"></div>
+  <div class="modal__window" role="dialog" aria-modal="true">
+    <div class="modal__header">
+      <h2 class="modal__title" id="clientFieldModalTitle">Поле</h2>
+    </div>
+
+    <div class="profile-modal__field">
+      <input type="text" class="profile-modal__input" id="clientFieldInput">
+      <select class="profile-modal__input" id="clientFieldSelect" hidden></select>
+    </div>
+
+    <p class="modal__hint" id="clientFieldHint" hidden></p>
+
+    <div class="modal__actions">
+      <button type="button" class="modal__btn modal__btn--cancel" id="clientFieldCancel">Отмена</button>
+      <button type="button" class="modal__btn modal__btn--save" id="clientFieldSave">Сохранить</button>
+    </div>
+  </div>
+</div>
+
+<!-- Модальное окно удаления клиента -->
+<div class="modal" id="deleteClientModal" hidden>
+  <div class="modal__overlay" id="deleteClientOverlay"></div>
+  <div class="modal__window" role="dialog" aria-modal="true">
+    <div class="modal__header">
+      <h2 class="modal__title">Удалить клиента?</h2>
+    </div>
+    <p class="modal__hint">Точно ли вы хотите удалить клиента?</p>
+    <div class="modal__actions">
+      <button type="button" class="modal__btn modal__btn--cancel" id="deleteClientNo">Нет</button>
+      <button type="button" class="modal__btn modal__btn--save" id="deleteClientYes">Да</button>
+    </div>
+  </div>
+</div>
+
+<!-- Модальное окно добавления занятия -->
+<div class="modal" id="visitModal" hidden>
+  <div class="modal__overlay" id="visitModalOverlay"></div>
+  <div class="modal__window" role="dialog" aria-modal="true">
+    <div class="modal__header">
+      <h2 class="modal__title" id="visitModalTitle">Добавить занятие</h2>
+    </div>
+
+    <div class="visit-form">
+      <label class="visit-field">
+        <span class="visit-field__label">Дата</span>
+        <input type="date" class="visit-field__input" id="visitDateInput">
+      </label>
+
+      <label class="visit-field">
+        <span class="visit-field__label">Время</span>
+        <input type="time" class="visit-field__input" id="visitTimeInput">
+      </label>
+
+      <label class="visit-checkbox">
+        <input type="checkbox" id="visitDoneInput">
+        <span class="visit-checkbox__label">Занятие проведено</span>
+      </label>
+
+      <label class="visit-field" id="visitWorkPlanField">
+        <span class="visit-field__label">Тренировка</span>
+        <select class="visit-field__input" id="visitWorkPlanSelect">
+          <option value="">— Не выбрана —</option>
+        </select>
+      </label>
+
+    </div>
+
+    <p class="modal__hint" id="visitError" hidden></p>
+
+    <div class="modal__actions">
+      <button type="button" class="modal__btn modal__btn--cancel" id="visitCancel">Отмена</button>
+      <button type="button" class="modal__btn modal__btn--delete" id="visitDelete" hidden>Удалить запись</button>
+      <button type="button" class="modal__btn modal__btn--save" id="visitSave">Сохранить</button>
+    </div>
+  </div>
+</div>
+
+<!-- Модальное окно нового абонемента -->
+<div class="modal" id="newSubModal" hidden>
+  <div class="modal__overlay" id="newSubOverlay"></div>
+  <div class="modal__window" role="dialog" aria-modal="true">
+    <div class="modal__header">
+      <h2 class="modal__title">Новый абонимент</h2>
+    </div>
+
+    <div class="visit-form">
+      <label class="visit-field">
+        <span class="visit-field__label">Дата начала</span>
+        <input type="date" class="visit-field__input" id="newSubStart">
+      </label>
+
+      <label class="visit-field">
+        <span class="visit-field__label">Дата окончания</span>
+        <input type="date" class="visit-field__input" id="newSubEnd">
+      </label>
+
+      <label class="visit-field">
+        <span class="visit-field__label">Стоимость</span>
+        <input type="number" class="visit-field__input" id="newSubPrice" min="0" step="1" placeholder="0">
+      </label>
+
+      <label class="visit-field">
+        <span class="visit-field__label">Количество тренировок</span>
+        <input type="number" class="visit-field__input" id="newSubQuantity" min="1" step="1" placeholder="0">
+      </label>
+
+      <label class="visit-field">
+        <span class="visit-field__label">Сколько внесли</span>
+        <input type="number" class="visit-field__input" id="newSubPaid" min="0" step="1" placeholder="0">
+      </label>
+    </div>
+
+    <p class="modal__hint" id="newSubError" hidden></p>
+
+    <div class="modal__actions">
+      <button type="button" class="modal__btn modal__btn--cancel" id="newSubCancel">Отмена</button>
+      <button type="button" class="modal__btn modal__btn--save" id="newSubSave">Сохранить</button>
+    </div>
+  </div>
+</div>
+
+<!-- Модалка замеров тела -->
+<div class="modal" id="meteringModal" hidden>
+  <div class="modal__overlay" id="meteringOverlay"></div>
+  <div class="modal__window metering-modal__window" role="dialog" aria-modal="true">
+    <div class="modal__header">
+      <h2 class="modal__title">Записать замеры</h2>
+    </div>
+
+    <div class="visit-form metering-form">
+      <label class="visit-field">
+        <span class="visit-field__label">Дата</span>
+        <input type="date" class="visit-field__input" id="meteringDateInput">
+      </label>
+
+      <label class="visit-field">
+        <span class="visit-field__label">Вес (кг)</span>
+        <input type="number" class="visit-field__input" id="meteringWeightInput" min="0" step="0.1" inputmode="decimal" placeholder="0">
+      </label>
+
+      <label class="visit-field">
+        <span class="visit-field__label">Грудь</span>
+        <input type="number" class="visit-field__input" id="meterChest" min="0" step="0.1" inputmode="decimal" placeholder="0">
+      </label>
+      <label class="visit-field">
+        <span class="visit-field__label">Талия</span>
+        <input type="number" class="visit-field__input" id="meterWaist" min="0" step="0.1" inputmode="decimal" placeholder="0">
+      </label>
+      <label class="visit-field">
+        <span class="visit-field__label">Попа</span>
+        <input type="number" class="visit-field__input" id="meterButt" min="0" step="0.1" inputmode="decimal" placeholder="0">
+      </label>
+      <label class="visit-field">
+        <span class="visit-field__label">Плечо</span>
+        <input type="number" class="visit-field__input" id="meterShoulder" min="0" step="0.1" inputmode="decimal" placeholder="0">
+      </label>
+      <label class="visit-field">
+        <span class="visit-field__label">Бедро</span>
+        <input type="number" class="visit-field__input" id="meterThigh" min="0" step="0.1" inputmode="decimal" placeholder="0">
+      </label>
+      <label class="visit-field">
+        <span class="visit-field__label">Икры</span>
+        <input type="number" class="visit-field__input" id="meterCalves" min="0" step="0.1" inputmode="decimal" placeholder="0">
+      </label>
+      <label class="visit-field">
+        <span class="visit-field__label">Шея</span>
+        <input type="number" class="visit-field__input" id="meterNeck" min="0" step="0.1" inputmode="decimal" placeholder="0">
+      </label>
+      <label class="visit-field">
+        <span class="visit-field__label">Запястье</span>
+        <input type="number" class="visit-field__input" id="meterWrist" min="0" step="0.1" inputmode="decimal" placeholder="0">
+      </label>
+    </div>
+
+    <p class="modal__hint" id="meteringError" hidden></p>
+
+    <div class="modal__actions">
+      <button type="button" class="modal__btn modal__btn--cancel" id="meteringCancel">Отмена</button>
+      <button type="button" class="modal__btn modal__btn--save" id="meteringSave">Сохранить</button>
+    </div>
+  </div>
+</div>
+
+<script>
+  (function () {
+    var s = document.createElement('script');
+    s.src = 'script.js?v=' + Date.now();
+    document.body.appendChild(s);
+  })();
+</script>
+</body>
+</html>

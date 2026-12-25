@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Мои тренировки</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Ubuntu:wght@300;400;500;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body class="work-plan-page">
+
+<main class="work-plan-page__main">
+
+  <div class="work-plan-topbar">
+    <a href="profile.html" class="client-profile-back" aria-label="Назад">
+      <img width="20" height="20" src="src/arrow.png" alt="Назад"/>
+    </a>
+    <a href="add_new_work.html" class="work-plan-add" aria-label="Добавить тренировку">+</a>
+  </div>
+
+  <h1 class="work-plan-page__title">Мои тренировки</h1>
+
+  <div class="work-plan-list" id="workPlanList"></div>
+  <p class="work-plan-empty" id="workPlanEmpty" hidden>Тренировок пока нет</p>
+
+</main>
+
+<script>
+  (function () {
+    var s = document.createElement('script');
+    s.src = 'script.js?v=' + Date.now();
+    document.body.appendChild(s);
+  })();
+</script>
+</body>
+</html>

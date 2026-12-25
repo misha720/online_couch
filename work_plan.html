@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Настройка программы</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Ubuntu:wght@300;400;500;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body class="work-plan-view-page">
+
+<main class="work-plan-view__main">
+
+  <div class="work-plan-topbar">
+    <a href="work_plan_list.html" class="client-profile-back" aria-label="Назад">
+      <img width="20" height="20" src="src/arrow.png" alt="Назад"/>
+    </a>
+    <h1 class="work-plan-topbar__title">Настройка программы</h1>
+    <span class="work-plan-topbar__spacer"></span>
+  </div>
+
+  <!-- Блок названия -->
+  <section class="work-plan-head">
+    <button type="button" class="work-plan-head__icon" id="workPlanTypeBtn" aria-label="Изменить тип">
+      <img id="workPlanTypeIcon" src="src/no_type.png" alt="Тип"/>
+    </button>
+    <div class="work-plan-head__info">
+      <button type="button" class="work-plan-head__title" id="workPlanTitleBtn">Новая тренировка</button>
+      <span class="work-plan-head__meta" id="workPlanMeta"></span>
+    </div>
+  </section>
+
+  <!-- Блок упражнений -->
+  <section class="work-plan-exercises">
+    <h2 class="work-plan-section__title">Упражнения</h2>
+    <div class="work-plan-exercises__list" id="workPlanExercises"></div>
+    <p class="work-plan-empty" id="workPlanEmpty" hidden>Упражнений пока нет</p>
+  </section>
+
+  <!-- Добавить упражнение -->
+  <button type="button" class="work-plan-add-exercise" id="workPlanAddExercise">+ Добавить упражнение</button>
+
+  <!-- Отдых -->
+  <section class="work-plan-relax">
+    <label class="work-plan-relax__label" for="workPlanRelaxInput">Отдых между подходами</label>
+    <div class="work-plan-relax__field">
+      <input type="number" class="work-plan-relax__input" id="workPlanRelaxInput" min="0" step="5" inputmode="numeric" value="120">
+      <span class="work-plan-relax__unit">сек</span>
+    </div>
+  </section>
+
+  <!-- Сохранить -->
+  <button type="button" class="work-plan-save" id="workPlanSave">Сохранить</button>
+
+</main>
+
+<!-- Модалка названия -->
+<div class="modal" id="workPlanTitleModal" hidden>
+  <div class="modal__overlay" id="workPlanTitleOverlay"></div>
+  <div class="modal__window" role="dialog" aria-modal="true">
+    <div class="modal__header">
+      <h2 class="modal__title">Название тренировки</h2>
+    </div>
+    <div class="profile-modal__field">
+      <input type="text" class="profile-modal__input" id="workPlanTitleInput" placeholder="Введите название">
+    </div>
+    <p class="modal__hint" id="workPlanTitleError" hidden></p>
+    <div class="modal__actions">
+      <button type="button" class="modal__btn modal__btn--cancel" id="workPlanTitleCancel">Отмена</button>
+      <button type="button" class="modal__btn modal__btn--save" id="workPlanTitleSave">Сохранить</button>
+    </div>
+  </div>
+</div>
+
+<!-- Модалка типа -->
+<div class="modal" id="workPlanTypeModal" hidden>
+  <div class="modal__overlay" id="workPlanTypeOverlay"></div>
+  <div class="modal__window" role="dialog" aria-modal="true">
+    <div class="modal__header">
+      <h2 class="modal__title">Тип тренировки</h2>
+    </div>
+    <div class="profile-modal__field">
+      <select class="profile-modal__input" id="workPlanTypeSelect"></select>
+    </div>
+    <div class="modal__actions">
+      <button type="button" class="modal__btn modal__btn--cancel" id="workPlanTypeCancel">Отмена</button>
+      <button type="button" class="modal__btn modal__btn--save" id="workPlanTypeSave">Сохранить</button>
+    </div>
+  </div>
+</div>
+
+<!-- Модалка названия упражнения -->
+<div class="modal" id="exerciseNameModal" hidden>
+  <div class="modal__overlay" id="exerciseNameOverlay"></div>
+  <div class="modal__window" role="dialog" aria-modal="true">
+    <div class="modal__header">
+      <h2 class="modal__title">Название упражнения</h2>
+    </div>
+    <div class="profile-modal__field">
+      <input type="text" class="profile-modal__input" id="exerciseNameInput" placeholder="Введите название">
+    </div>
+    <div class="modal__actions">
+      <button type="button" class="modal__btn modal__btn--cancel" id="exerciseNameCancel">Отмена</button>
+      <button type="button" class="modal__btn modal__btn--save" id="exerciseNameSave">Сохранить</button>
+    </div>
+  </div>
+</div>
+
+<!-- Модалка: библиотека упражнений -->
+<div class="modal exercise-lib" id="exerciseLibModal" hidden>
+  <div class="exercise-lib__sheet">
+    <div class="exercise-lib__top">
+      <button type="button" class="exercise-lib__close" id="exerciseLibClose" aria-label="Закрыть">×</button>
+    </div>
+
+    <div class="exercise-lib__cats" id="exerciseLibCats"></div>
+
+    <div class="exercise-lib__search">
+      <input type="text" class="exercise-lib__search-input" id="exerciseLibSearch" placeholder="Поиск упражнения" autocomplete="off">
+    </div>
+    <button type="button" class="exercise-lib__own" id="exerciseLibOwn">+ Своё упражнение</button>
+
+    <div class="exercise-lib__list" id="exerciseLibList"></div>
+    <p class="exercise-lib__empty" id="exerciseLibEmpty" hidden>Ничего не найдено</p>
+  </div>
+</div>
+
+<!-- Полноэкранное видео -->
+<div class="video-overlay" id="videoOverlay" hidden>
+  <button type="button" class="video-overlay__close" id="videoOverlayClose" aria-label="Закрыть">×</button>
+  <video class="video-overlay__video" id="videoOverlayPlayer" controls playsinline></video>
+</div>
+<input type="file" id="workPlanVideoInput" accept="video/*" hidden>
+<script>
+  (function () {
+    var s = document.createElement('script');
+    s.src = 'script.js?v=' + Date.now();
+    document.body.appendChild(s);
+  })();
+</script>
+</body>
+</html>

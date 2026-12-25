@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Клиенты</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Ubuntu:wght@300;400;500;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body class="chats-page">
+
+<!--<main class="clients-page__main">-->
+
+
+
+
+  <div class="clients-header">
+    <h1 class="clients-header__title">Чаты</h1>
+  </div>
+  <div class="chats-list" id="chatsList"></div>
+  <div id="chatsEmpty" hidden>Пока нет чатов</div>
+
+
+
+
+
+
+<!--</main>-->
+
+
+<nav class="toolbar" id="toolbar">
+  <a href="dashboard.html" class="toolbar__item" data-page="dashboard">
+            <span class="toolbar__icon">
+                <img width="24" height="24" src="src/dashboard.png" alt="dashboard"/>
+            </span>
+  </a>
+
+  <a href="blog.html" class="toolbar__item" data-page="blog">
+            <span class="toolbar__icon">
+                <img width="24" height="24" src="src/news.png" alt="news"/>
+            </span>
+  </a>
+
+  <a href="chats.html" class="toolbar__item toolbar__item--active" id="toolbarChats" data-page="chats">
+    <span class="toolbar__icon">
+      <img width="24" height="24" src="src/chats.png" alt="chats"/>
+    </span>
+  </a>
+
+  <a href="statistics.html" class="toolbar__item" id="toolbarStats" data-page="stats">
+    <span class="toolbar__icon">
+      <img width="24" height="24" src="src/statistic.png" alt="statistic"/>
+    </span>
+  </a>
+
+  <a href="clients.html" class="toolbar__item" id="toolbarClients" data-page="clients" hidden>
+    <span class="toolbar__icon">
+      <img width="24" height="24" src="src/clients.png" alt="clients"/>
+    </span>
+  </a>
+
+
+  <a href="profile.html" class="toolbar__item" data-page="profile">
+    <span class="toolbar__icon">
+      <img width="24" height="24" src="src/profile.png" alt="profile"/>
+    </span>
+  </a>
+</nav>
+
+<script>
+  (function () {
+    var s = document.createElement('script');
+    s.src = 'script.js?v=' + Date.now();
+    document.body.appendChild(s);
+  })();
+</script>
+</body>
+</html>

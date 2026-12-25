@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Статистика</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Ubuntu:wght@300;400;500;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body class="stats-page">
+
+<main class="stats-page__main">
+
+
+  <!-- Замеры -->
+  <section class="metering-block-section" id="clientMeteringSection">
+    <h2 class="metering-block-section__title">Замеры</h2>
+
+    <div class="metering-block" id="clientMeteringBlock">
+      <div class="metering-block__head">
+        <span class="metering-block__name" id="meteringCurrentLabel">Талия</span>
+        <span class="metering-block__date" id="meteringLastDate"></span>
+      </div>
+      <div class="metering-block__value-row">
+        <span class="metering-block__value" id="meteringLastValue">—</span>
+        <span class="metering-block__unit" id="meteringLastUnit">см</span>
+        <span class="metering-block__delta" id="meteringDelta"></span>
+      </div>
+
+      <div class="metering-block__chart" id="meteringChart"></div>
+
+      <div class="metering-block__list" id="meteringList"></div>
+
+      <button type="button" class="metering-block__btn" id="meteringOpenBtn">Записать замеры</button>
+    </div>
+  </section>
+
+</main>
+
+
+<nav class="toolbar" id="toolbar">
+  <a href="dashboard.html" class="toolbar__item" data-page="dashboard">
+            <span class="toolbar__icon">
+                <img width="24" height="24" src="src/dashboard.png" alt="dashboard"/>
+            </span>
+  </a>
+
+  <a href="blog.html" class="toolbar__item" data-page="blog">
+            <span class="toolbar__icon">
+                <img width="24" height="24" src="src/news.png" alt="news"/>
+            </span>
+  </a>
+
+  <a href="chats.html" class="toolbar__item" id="toolbarChats" data-page="chats">
+    <span class="toolbar__icon">
+      <img width="24" height="24" src="src/chats.png" alt="chats"/>
+    </span>
+  </a>
+
+  <a href="statistics.html" class="toolbar__item toolbar__item--active" id="toolbarStats" data-page="stats">
+    <span class="toolbar__icon">
+      <img width="24" height="24" src="src/statistic.png" alt="statistic"/>
+    </span>
+  </a>
+
+  <a href="clients.html" class="toolbar__item" id="toolbarClients" data-page="clients" hidden>
+    <span class="toolbar__icon">
+      <img width="24" height="24" src="src/clients.png" alt="clients"/>
+    </span>
+  </a>
+
+
+  <a href="profile.html" class="toolbar__item" data-page="profile">
+    <span class="toolbar__icon">
+      <img width="24" height="24" src="src/profile.png" alt="profile"/>
+    </span>
+  </a>
+</nav>
+
+<script>
+  (function () {
+    var s = document.createElement('script');
+    s.src = 'script.js?v=' + Date.now();
+    document.body.appendChild(s);
+  })();
+</script>
+
+<!-- Модалка замеров тела -->
+<!-- Модалка замеров тела -->
+<div class="modal" id="meteringModal" hidden>
+  <div class="modal__overlay" id="meteringOverlay"></div>
+  <div class="modal__window metering-modal__window" role="dialog" aria-modal="true">
+    <div class="modal__header">
+      <h2 class="modal__title">Записать замеры</h2>
+    </div>
+
+    <div class="visit-form metering-form">
+      <label class="visit-field">
+        <span class="visit-field__label">Дата</span>
+        <input type="date" class="visit-field__input" id="meteringDateInput">
+      </label>
+
+      <label class="visit-field">
+        <span class="visit-field__label">Вес (кг)</span>
+        <input type="number" class="visit-field__input" id="meteringWeightInput" min="0" step="0.1" inputmode="decimal" placeholder="0">
+      </label>
+
+      <label class="visit-field">
+        <span class="visit-field__label">Грудь</span>
+        <input type="number" class="visit-field__input" id="meterChest" min="0" step="0.1" inputmode="decimal" placeholder="0">
+      </label>
+      <label class="visit-field">
+        <span class="visit-field__label">Талия</span>
+        <input type="number" class="visit-field__input" id="meterWaist" min="0" step="0.1" inputmode="decimal" placeholder="0">
+      </label>
+      <label class="visit-field">
+        <span class="visit-field__label">Попа</span>
+        <input type="number" class="visit-field__input" id="meterButt" min="0" step="0.1" inputmode="decimal" placeholder="0">
+      </label>
+      <label class="visit-field">
+        <span class="visit-field__label">Плечо</span>
+        <input type="number" class="visit-field__input" id="meterShoulder" min="0" step="0.1" inputmode="decimal" placeholder="0">
+      </label>
+      <label class="visit-field">
+        <span class="visit-field__label">Бедро</span>
+        <input type="number" class="visit-field__input" id="meterThigh" min="0" step="0.1" inputmode="decimal" placeholder="0">
+      </label>
+      <label class="visit-field">
+        <span class="visit-field__label">Икры</span>
+        <input type="number" class="visit-field__input" id="meterCalves" min="0" step="0.1" inputmode="decimal" placeholder="0">
+      </label>
+      <label class="visit-field">
+        <span class="visit-field__label">Шея</span>
+        <input type="number" class="visit-field__input" id="meterNeck" min="0" step="0.1" inputmode="decimal" placeholder="0">
+      </label>
+      <label class="visit-field">
+        <span class="visit-field__label">Запястье</span>
+        <input type="number" class="visit-field__input" id="meterWrist" min="0" step="0.1" inputmode="decimal" placeholder="0">
+      </label>
+    </div>
+
+    <p class="modal__hint" id="meteringError" hidden></p>
+
+    <div class="modal__actions">
+      <button type="button" class="modal__btn modal__btn--cancel" id="meteringCancel">Отмена</button>
+      <button type="button" class="modal__btn modal__btn--save" id="meteringSave">Сохранить</button>
+    </div>
+  </div>
+</div>
+
+
+</body>
+</html>

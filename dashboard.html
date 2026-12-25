@@ -1,0 +1,246 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Dashboard</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Ubuntu:wght@300;400;500;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body class="dashboard-page">
+
+<header class="user-bar">
+  <div class="user-bar__info">
+    <span class="user-bar__greeting">Добро пожаловать!</span>
+    <h1 class="user-bar__name" id="userName">Пользователь</h1>
+  </div>
+  <div class="user-bar__avatar">
+    <img id="userAvatar" src="" alt="Аватар">
+  </div>
+</header>
+
+<!-- Карусель дат -->
+<section class="stats-days dashboard-days" id="dashboardDays">
+
+  <div class="stats-days__strip" id="dashboardDaysStrip">
+    <!-- дни генерируются из JS -->
+  </div>
+
+</section>
+
+<!-- Клиенты на выбранную дату (для тренера) -->
+<section class="clients-today" id="clientsToday" hidden>
+  <div class="clients-today__list" id="clientsTodayList"></div>
+  <p class="clients-today__empty" id="clientsTodayEmpty" hidden>На выбранный день никого нет</p>
+</section>
+
+<main class="main">
+  <!-- Ближайшая тренировка -->
+  <section class="metrics" id="nextWorkoutPanel" hidden>
+    <div class="metrics__header">
+      <span class="metrics__title">Прогресс</span>
+    </div>
+
+    <div class="metric-card" id="nextWorkoutCard">
+      <div class="metric-card__head">
+        <span class="metric-card__label" id="nextWorkoutWhen">Загрузка…</span>
+      </div>
+      <div class="metric-card__value">
+        <span id="nextWorkoutTime"></span>
+        <span class="metric-card__unit" id="nextWorkoutStatus"></span>
+      </div>
+      <div class="next-workout__meta">
+        <span class="next-workout__type" id="nextWorkoutType"></span>
+        <span class="next-workout__title" id="nextWorkoutTitle"></span>
+        <span class="next-workout__info" id="nextWorkoutDuration"></span>
+        <span class="next-workout__info" id="nextWorkoutExercises"></span>
+      </div>
+      <a href="workout.html" class="next-workout__btn" id="nextWorkoutBtn" hidden>Начни тренировку сейчас</a>
+      <button type="button" class="next-workout__btn" id="nextWorkoutBookBtn" hidden>Записаться на тренировку</button>
+      <button type="button" class="next-workout__btn next-workout__btn--cancel" id="nextWorkoutCancelBtn" hidden>Отменить заявку</button>
+    </div>
+  </section>
+
+  <section class="metrics" id="clientPanel">
+    <div class="metrics__header">
+      <span class="metrics__title">Показатели</span>
+      <span class="metrics__date" id="metricsDate"></span>
+    </div>
+
+    <div class="metrics__grid">
+
+      <button type="button" class="metric-card" style="background-image: url('src/water_box.png')" data-metric="water" id="waterCard">
+        <div class="metric-card__head">
+          <span class="metric-card__icon metric-card__icon--water">
+            <img width="20" height="20" src="src/water.png" alt="water"/>
+          </span>
+          <span class="metric-card__label">Вода</span>
+        </div>
+        <div class="metric-card__value">
+          <span id="waterValue">0</span>
+          <span class="metric-card__unit">Л</span>
+        </div>
+      </button>
+
+      <button type="button" class="metric-card" style="background-image: url('src/weight_box.png')" data-metric="weight" id="weightCard">
+        <div class="metric-card__head">
+          <span class="metric-card__icon metric-card__icon--weight">
+            <img width="20" height="20" src="src/weight.png" alt="weight"/>
+          </span>
+          <span class="metric-card__label">Вес</span>
+        </div>
+        <div class="metric-card__value">
+          <span id="weightValue">0</span>
+          <span class="metric-card__unit">Кг</span>
+        </div>
+      </button>
+
+      <button type="button" class="metric-card" style="background-image: url('src/stress_box.png')" data-metric="stress" id="stressCard">
+        <div class="metric-card__head">
+          <span class="metric-card__icon metric-card__icon--stress">
+            <img width="20" height="20" src="src/smile.png" alt="smile"/>
+          </span>
+          <span class="metric-card__label">Стресс</span>
+        </div>
+        <div class="metric-card__value">
+          <span id="stressValue">0</span>
+          <span class="metric-card__unit">/ 5</span>
+        </div>
+      </button>
+
+      <button type="button" class="metric-card" style="background-image: url('src/sleep_box.png')" data-metric="sleep" id="sleepCard">
+        <div class="metric-card__head">
+          <span class="metric-card__icon metric-card__icon--sleep">
+            <img width="20" height="20" src="src/sleep.png" alt="sleep"/>
+          </span>
+          <span class="metric-card__label">Сон</span>
+        </div>
+        <div class="metric-card__value">
+          <span id="sleepValue">0</span>
+          <span class="metric-card__unit">Ч</span>
+        </div>
+      </button>
+
+    </div>
+  </section>
+
+</main>
+<!-- Модалка записи на тренировку -->
+<div class="modal" id="bookingModal" hidden>
+  <div class="modal__overlay" id="bookingOverlay"></div>
+  <div class="modal__window" role="dialog" aria-modal="true">
+    <div class="modal__header">
+      <h2 class="modal__title">Записаться на тренировку</h2>
+    </div>
+
+    <div class="visit-form">
+      <label class="visit-field">
+        <span class="visit-field__label">Дата</span>
+        <input type="date" class="visit-field__input" id="bookingDate">
+      </label>
+      <label class="visit-field">
+        <span class="visit-field__label">Время</span>
+        <input type="time" class="visit-field__input" id="bookingTime">
+      </label>
+    </div>
+
+    <p class="modal__hint" id="bookingError" hidden></p>
+
+    <div class="modal__actions">
+      <button type="button" class="modal__btn modal__btn--cancel" id="bookingCancel">Отмена</button>
+      <button type="button" class="modal__btn modal__btn--save" id="bookingSubmit">Отправить</button>
+    </div>
+  </div>
+</div>
+<!-- Модальное окно метрики -->
+<div class="modal" id="metricModal" hidden>
+  <div class="modal__overlay" id="metricModalOverlay"></div>
+  <div class="modal__window" role="dialog" aria-modal="true" aria-labelledby="metricModalTitle">
+    <div class="modal__header">
+      <h2 class="modal__title" id="metricModalTitle">Вода</h2>
+    </div>
+
+    <div class="modal__stepper" id="metricStepper">
+      <button type="button" class="modal__step-btn" id="metricMinus" aria-label="Уменьшить">−</button>
+      <span class="modal__value" id="metricValue">0</span>
+      <button type="button" class="modal__step-btn" id="metricPlus" aria-label="Увеличить">+</button>
+    </div>
+
+    <p class="modal__hint" id="metricStepHint">Шаг 0.25</p>
+
+    <div class="modal__scale" id="metricScale" hidden>
+      <button type="button" class="modal__scale-btn" data-stress="1">1</button>
+      <button type="button" class="modal__scale-btn" data-stress="2">2</button>
+      <button type="button" class="modal__scale-btn" data-stress="3">3</button>
+      <button type="button" class="modal__scale-btn" data-stress="4">4</button>
+      <button type="button" class="modal__scale-btn" data-stress="5">5</button>
+    </div>
+
+    <div class="modal__stepper modal__stepper--number" id="metricWeightStepper" hidden>
+      <button type="button" class="modal__step-btn" id="metricWeightMinus" aria-label="Уменьшить">−</button>
+      <div class="modal__number modal__number--inline">
+        <input type="number" class="modal__number-input" id="metricWeightInput" min="0" step="0.5" inputmode="decimal" placeholder="0">
+        <span class="modal__number-unit">Кг</span>
+      </div>
+      <button type="button" class="modal__step-btn" id="metricWeightPlus" aria-label="Увеличить">+</button>
+    </div>
+
+    <p class="modal__hint" id="metricWeightHint" hidden>Шаг 0.5 кг</p>
+
+    <div class="modal__actions">
+      <button type="button" class="modal__btn modal__btn--cancel" id="metricCancel">Отмена</button>
+      <button type="button" class="modal__btn modal__btn--save" id="metricSave">Сохранить</button>
+    </div>
+  </div>
+</div>
+
+<nav class="toolbar" id="toolbar">
+  <a href="dashboard.html" class="toolbar__item toolbar__item--active" data-page="dashboard">
+            <span class="toolbar__icon">
+                <img width="24" height="24" src="src/dashboard.png" alt="dashboard"/>
+            </span>
+  </a>
+
+  <a href="blog.html" class="toolbar__item" data-page="blog">
+            <span class="toolbar__icon">
+                <img width="24" height="24" src="src/news.png" alt="news"/>
+            </span>
+  </a>
+
+  <a href="chats.html" class="toolbar__item" id="toolbarChats" data-page="chats">
+    <span class="toolbar__icon">
+      <img width="24" height="24" src="src/chats.png" alt="chats"/>
+    </span>
+  </a>
+
+  <a href="statistics.html" class="toolbar__item" id="toolbarStats" data-page="stats">
+    <span class="toolbar__icon">
+      <img width="24" height="24" src="src/statistic.png" alt="statistic"/>
+    </span>
+  </a>
+
+  <a href="clients.html" class="toolbar__item" id="toolbarClients" data-page="clients" hidden>
+    <span class="toolbar__icon">
+      <img width="24" height="24" src="src/clients.png" alt="clients"/>
+    </span>
+  </a>
+
+
+  <a href="profile.html" class="toolbar__item" data-page="profile">
+    <span class="toolbar__icon">
+      <img width="24" height="24" src="src/profile.png" alt="profile"/>
+    </span>
+  </a>
+</nav>
+
+<script>
+  (function () {
+    var s = document.createElement('script');
+    s.src = 'script.js?v=' + Date.now();
+    document.body.appendChild(s);
+  })();
+</script>
+</body>
+</html>

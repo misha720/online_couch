@@ -1,0 +1,231 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Демо: график замеров</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Ubuntu:wght@300;400;500;700&display=swap" rel="stylesheet">
+  <style>
+      :root {
+          --bg-color: #070912;
+          --text-color: #ffffff;
+          --card-border: rgba(255, 255, 255, 0.1);
+          --toolbar-active: #FF0000;
+      }
+      * { margin: 0; padding: 0; box-sizing: border-box; }
+      body {
+          background: var(--bg-color);
+          color: var(--text-color);
+          font-family: 'Ubuntu', sans-serif;
+          padding: 1rem;
+      }
+      h1 { font-size: 1.2rem; margin-bottom: 1rem; text-align: center; }
+      .demo-wrap {
+          display: flex;
+          flex-direction: column;
+          gap: 1.5rem;
+          max-width: 640px;
+          margin: 0 auto;
+      }
+      .demo-card {
+          background: rgba(255,255,255,0.04);
+          border: 1px solid var(--card-border);
+          border-radius: 16px;
+          padding: 1rem;
+      }
+      .demo-card__title {
+          font-size: 0.95rem;
+          font-weight: 500;
+          margin-bottom: 0.75rem;
+          color: rgba(255,255,255,0.85);
+      }
+      .demo-chart {
+          width: 100%;
+          height: 200px;
+      }
+      .demo-chart svg { width: 100%; height: 100%; display: block; }
+
+      @keyframes meteringPulse {
+          0%   { r: 6; opacity: 0.7; }
+          100% { r: 18; opacity: 0; }
+      }
+      .last-dot-pulse {
+          animation: meteringPulse 1.8s ease-out infinite;
+      }
+  </style>
+</head>
+<body>
+
+<h1>Сравнение стилей графика (замеры) — разбросанные данные</h1>
+
+<div class="demo-wrap">
+
+  <div class="demo-card">
+    <div class="demo-card__title">Вариант 0 — как сейчас (ломаная, без заливки)</div>
+    <div class="demo-chart" id="chart0"></div>
+  </div>
+
+  <div class="demo-card">
+    <div class="demo-card__title">Вариант 1 — плавная линия</div>
+    <div class="demo-chart" id="chart1"></div>
+  </div>
+
+  <div class="demo-card">
+    <div class="demo-card__title">Вариант 2 — плавная + градиентная заливка</div>
+    <div class="demo-chart" id="chart2"></div>
+  </div>
+
+  <div class="demo-card">
+    <div class="demo-card__title">Вариант 3 — плавная + градиент + свечение + пульс + сетка пунктиром</div>
+    <div class="demo-chart" id="chart3"></div>
+  </div>
+
+</div>
+
+<script>
+  // Разбросанные данные: резкие взлёты и падения
+  const POINTS = [
+    { date: '2026-07-27', value: 78.5 },
+    { date: '2026-08-05', value: 83.1 },
+    { date: '2026-08-17', value: 76.4 },
+    { date: '2026-08-29', value: 81.2 },
+    { date: '2026-09-10', value: 74.8 },
+    { date: '2026-09-22', value: 80.3 },
+    { date: '2026-10-04', value: 79.1 },
+    { date: '2026-10-16', value: 85.7 }
+  ];
+
+  function smoothPath(pts) {
+    if (pts.length === 0) return '';
+    if (pts.length === 1) return `M ${pts[0].x} ${pts[0].y}`;
+    let d = `M ${pts[0].x} ${pts[0].y}`;
+    for (let i = 0; i < pts.length - 1; i++) {
+      const p0 = pts[i - 1] || pts[i];
+      const p1 = pts[i];
+      const p2 = pts[i + 1];
+      const p3 = pts[i + 2] || p2;
+      const cp1x = p1.x + (p2.x - p0.x) / 6;
+      const cp1y = p1.y + (p2.y - p0.y) / 6;
+      const cp2x = p2.x - (p3.x - p1.x) / 6;
+      const cp2y = p2.y - (p3.y - p1.y) / 6;
+      d += ` C ${cp1x} ${cp1y}, ${cp2x} ${cp2y}, ${p2.x} ${p2.y}`;
+    }
+    return d;
+  }
+
+  function renderChart(containerId, opts) {
+    const el = document.getElementById(containerId);
+    if (!el) return;
+
+    const W = 600, H = 200;
+    const padL = 44, padR = 16, padT = 18, padB = 30;
+    const chartW = W - padL - padR;
+    const chartH = H - padT - padB;
+
+    const values = POINTS.map(p => p.value);
+    let minV = Math.min(...values);
+    let maxV = Math.max(...values);
+    if (minV === maxV) { minV -= 1; maxV += 1; }
+    else { const pad = (maxV - minV) * 0.15; minV -= pad; maxV += pad; }
+
+    const pts = POINTS.map((p, i) => {
+      const x = padL + (POINTS.length === 1 ? chartW / 2 : (i / (POINTS.length - 1)) * chartW);
+      const y = padT + chartH - ((p.value - minV) / (maxV - minV)) * chartH;
+      return { x, y, ...p };
+    });
+
+    const useSmooth = opts.smooth;
+    const useFill = opts.fill;
+    const useGlow = opts.glow;
+    const usePulse = opts.pulse;
+    const softGrid = opts.softGrid;
+    const gradId = 'grad_' + containerId;
+
+    let defs = '';
+    if (useFill) {
+      defs += `
+        <linearGradient id="${gradId}" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0%" stop-color="#FF0000" stop-opacity="0.35"/>
+          <stop offset="100%" stop-color="#FF0000" stop-opacity="0"/>
+        </linearGradient>`;
+    }
+    if (useGlow) {
+      defs += `
+        <filter id="glow_${containerId}" x="-50%" y="-50%" width="200%" height="200%">
+          <feGaussianBlur stdDeviation="4" result="blur"/>
+        </filter>`;
+    }
+    if (defs) defs = `<defs>${defs}</defs>`;
+
+    let svg = defs;
+
+    // Сетка
+    const gridLines = 4;
+    for (let i = 0; i <= gridLines; i++) {
+      const y = padT + (i / gridLines) * chartH;
+      const val = (maxV - (i / gridLines) * (maxV - minV)).toFixed(1);
+      if (softGrid) {
+        svg += `<line x1="${padL}" y1="${y}" x2="${W - padR}" y2="${y}" stroke="rgba(255,255,255,0.06)" stroke-width="1" stroke-dasharray="4 4"/>`;
+      } else {
+        svg += `<line x1="${padL}" y1="${y}" x2="${W - padR}" y2="${y}" stroke="rgba(255,255,255,0.07)" stroke-width="1"/>`;
+      }
+      svg += `<text x="${padL - 8}" y="${y + 4}" fill="rgba(255,255,255,${softGrid ? 0.4 : 0.45})" font-size="${softGrid ? 10 : 11}" text-anchor="end">${val}</text>`;
+    }
+
+    // Подписи дат
+    const maxLabels = 6;
+    const step = Math.max(1, Math.ceil(pts.length / maxLabels));
+    pts.forEach((p, i) => {
+      if (i % step === 0 || i === pts.length - 1) {
+        const label = String(p.date).slice(5);
+        svg += `<text x="${p.x}" y="${H - 10}" fill="rgba(255,255,255,0.45)" font-size="11" text-anchor="middle">${label}</text>`;
+      }
+    });
+
+    // Линия
+    const linePath = useSmooth
+      ? smoothPath(pts)
+      : pts.map((p, i) => (i === 0 ? `M ${p.x} ${p.y}` : `L ${p.x} ${p.y}`)).join(' ');
+
+    // Заливка под линией
+    if (useFill && pts.length > 1) {
+      const base = smoothPath(pts);
+      const area = base + ` L ${pts[pts.length - 1].x} ${padT + chartH} L ${pts[0].x} ${padT + chartH} Z`;
+      svg += `<path d="${area}" fill="url(#${gradId})"/>`;
+    }
+
+    // Свечение
+    if (useGlow && pts.length > 1) {
+      svg += `<path d="${linePath}" fill="none" stroke="#FF0000" stroke-width="7" stroke-opacity="0.25" filter="url(#glow_${containerId})"/>`;
+    }
+
+    // Линия
+    if (pts.length > 1) {
+      svg += `<path d="${linePath}" fill="none" stroke="#FF0000" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>`;
+    }
+
+    // Точки
+    pts.forEach((p, i) => {
+      const isLast = i === pts.length - 1;
+      svg += `<circle cx="${p.x}" cy="${p.y}" r="4" fill="#141823" stroke="#FF0000" stroke-width="2.5"/>`;
+      svg += `<text x="${p.x}" y="${p.y - 10}" fill="#ffffff" font-size="11" text-anchor="middle">${p.value}</text>`;
+      if (isLast && usePulse) {
+        svg += `<circle cx="${p.x}" cy="${p.y}" r="6" fill="#FF0000" opacity="0.6" class="last-dot-pulse"/>`;
+      }
+    });
+
+    svg += `<text x="${W - padR}" y="${padT - 4}" fill="rgba(255,255,255,0.45)" font-size="11" text-anchor="end">Талия, см</text>`;
+
+    el.innerHTML = `<svg viewBox="0 0 ${W} ${H}" preserveAspectRatio="none">${svg}</svg>`;
+  }
+
+  renderChart('chart0', { smooth: false, fill: false, glow: false, pulse: false, softGrid: false });
+  renderChart('chart1', { smooth: true,  fill: false, glow: false, pulse: false, softGrid: false });
+  renderChart('chart2', { smooth: true,  fill: true,  glow: false, pulse: false, softGrid: false });
+  renderChart('chart3', { smooth: true,  fill: true,  glow: true,  pulse: true,  softGrid: true });
+</script>
+
+</body>
+</html>

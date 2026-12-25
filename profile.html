@@ -1,0 +1,220 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Профиль</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Ubuntu:wght@300;400;500;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body class="profile-page">
+
+<main class="profile-page__main">
+
+<!--  <div class="profile-card">-->
+<!--    <div class="profile-card__photo">-->
+<!--      <div class="profile-card__avatar" id="profileAvatarWrap">-->
+<!--        <img id="profileAvatar" src="src/no_photo.png" alt="Аватар">-->
+<!--      </div>-->
+<!--      <label for="profilePhotoInput" class="profile-card__change-photo">Изменить фото</label>-->
+<!--      <input type="file" id="profilePhotoInput" accept="image/*" hidden>-->
+<!--    </div>-->
+
+<!--    <div class="profile-card__header">-->
+<!--      <h1 class="profile-card__name" id="profileFullName">Пользователь</h1>-->
+<!--      <p class="profile-card__subtitle" id="profileGenderLabel">Пол</p>-->
+<!--    </div>-->
+
+<!--    <div class="profile-list" id="profileList">-->
+
+<!--      <button type="button" class="profile-row" data-field="gender" data-type="select">-->
+<!--        <span class="profile-row__label">Пол</span>-->
+<!--        <span class="profile-row__value" id="profileGenderValue">—</span>-->
+<!--      </button>-->
+
+<!--      <button type="button" class="profile-row" data-field="age" data-type="number">-->
+<!--        <span class="profile-row__label">Возраст</span>-->
+<!--        <span class="profile-row__value" id="profileAgeValue">—</span>-->
+<!--      </button>-->
+
+<!--      <button type="button" class="profile-row" data-field="height" data-type="number">-->
+<!--        <span class="profile-row__label">Рост</span>-->
+<!--        <span class="profile-row__value" id="profileHeightValue">—</span>-->
+<!--      </button>-->
+
+<!--      <button type="button" class="profile-row" data-field="purpose" data-type="select">-->
+<!--        <span class="profile-row__label">Цель</span>-->
+<!--        <span class="profile-row__value" id="profilePurposeValue">—</span>-->
+<!--      </button>-->
+
+<!--      <button type="button" class="profile-row" data-field="phone" data-type="tel">-->
+<!--        <span class="profile-row__label">Номер телефона</span>-->
+<!--        <span class="profile-row__value" id="profilePhoneValue">—</span>-->
+<!--      </button>-->
+
+<!--      <button type="button" class="profile-row" data-field="social" data-type="text">-->
+<!--        <span class="profile-row__label">Соц. сеть</span>-->
+<!--        <span class="profile-row__value" id="profileSocialValue">—</span>-->
+<!--      </button>-->
+
+<!--      <button type="button" class="profile-row" data-field="couch" data-type="text" id="profileCouchRow">-->
+<!--        <span class="profile-row__label" id="profileCouchLabel">Код тренера</span>-->
+<!--        <span class="profile-row__value" id="profileCouchValue">—</span>-->
+<!--      </button>-->
+
+<!--    </div>-->
+
+<!--    <p class="auth-form__error" id="profileError" role="alert"></p>-->
+<!--  </div>-->
+  <section class="client-profile-head">
+    <label for="clientProfilePhotoInput" class="client-profile-head__avatar" id="clientProfilePhotoPreview">
+      <img id="profileAvatar" src="src/no_photo.png" alt="Фото клиента">
+    </label>
+    <input type="file" id="clientProfilePhotoInput" accept="image/*" hidden>
+
+    <h1 class="client-profile-head__name" id="clientProfileName">Клиент</h1>
+    <p class="client-profile-head__meta" id="clientProfileMeta"></p>
+
+    <div class="client-profile-head__buttons">
+      <button type="button" class="client-profile-head__toggle" id="clientProfileToggle" aria-label="Развернуть поля">
+        <img width="20" height="20" style="transform: rotate(270deg);" src="src/edit.png" alt="water"/>
+      </button>
+
+      <button type="button" class="client-profile-head__chat" id="openChatBtn" aria-label="Развернуть поля">
+        <img width="20" height="20" src="src/chats.png" alt="water"/>
+      </button>
+    </div>
+
+  </section>
+
+  <p class="auth-form__error" id="profileError" role="alert"></p>
+
+  <!-- Разворачиваемые поля -->
+  <section class="client-profile-fields" id="clientProfileFields" hidden>
+    <div class="profile-list">
+      <button type="button" class="profile-row" data-field="gender" data-type="select">
+        <span class="profile-row__label">Пол</span>
+        <span class="profile-row__value" id="clientGenderValue">—</span>
+      </button>
+
+      <button type="button" class="profile-row" data-field="age" data-type="number">
+        <span class="profile-row__label">Возраст</span>
+        <span class="profile-row__value" id="clientAgeValue">—</span>
+      </button>
+
+      <button type="button" class="profile-row" data-field="height" data-type="number">
+        <span class="profile-row__label">Рост</span>
+        <span class="profile-row__value" id="clientHeightValue">—</span>
+      </button>
+
+      <button type="button" class="profile-row" data-field="purpose" data-type="select">
+        <span class="profile-row__label">Цель</span>
+        <span class="profile-row__value" id="clientPurposeValue">—</span>
+      </button>
+
+      <button type="button" class="profile-row" data-field="phone" data-type="phone">
+        <span class="profile-row__label">Номер телефона</span>
+        <span class="profile-row__value" id="clientPhoneValue">—</span>
+      </button>
+
+      <button type="button" class="profile-row" data-field="social" data-type="text">
+        <span class="profile-row__label">Соц. сеть</span>
+        <span class="profile-row__value" id="clientSocialValue">—</span>
+      </button>
+
+      <button type="button" class="profile-row" data-field="weight" data-type="number">
+        <span class="profile-row__label">Вес (кг)</span>
+        <span class="profile-row__value" id="clientWeightValue">—</span>
+      </button>
+
+      <button type="button" class="profile-row" data-field="couch" data-type="text">
+        <span class="profile-row__label">Код тренера</span>
+        <span class="profile-row__value" id="clientCouchValue">—</span>
+      </button>
+
+    </div>
+  </section>
+
+  <!-- Ссылка на тренировки тренера -->
+  <a href="work_plan_list.html" class="trainer-plans" id="trainerPlansLink" hidden>
+    <span class="trainer-plans__label">Ваши тренировки</span>
+    <span class="trainer-plans__count" id="trainerPlansCount">0</span>
+  </a>
+
+
+
+</main>
+
+<!-- Модальное окно редактирования поля профиля -->
+<div class="modal" id="profileModal" hidden>
+  <div class="modal__overlay" id="profileModalOverlay"></div>
+  <div class="modal__window" role="dialog" aria-modal="true" aria-labelledby="profileModalTitle">
+    <div class="modal__header">
+      <h2 class="modal__title" id="profileModalTitle">Поле</h2>
+    </div>
+
+    <div class="profile-modal__field" id="profileModalField">
+      <input type="text" class="profile-modal__input" id="profileModalInput">
+      <select class="profile-modal__input" id="profileModalSelect" hidden></select>
+    </div>
+
+    <p class="modal__hint" id="profileModalHint" hidden></p>
+
+    <div class="modal__actions">
+      <button type="button" class="modal__btn modal__btn--cancel" id="profileModalCancel">Отмена</button>
+      <button type="button" class="modal__btn modal__btn--save" id="profileModalSave">Сохранить</button>
+    </div>
+  </div>
+</div>
+
+
+<nav class="toolbar" id="toolbar">
+  <a href="dashboard.html" class="toolbar__item" data-page="dashboard">
+            <span class="toolbar__icon">
+                <img width="24" height="24" src="src/dashboard.png" alt="dashboard"/>
+            </span>
+  </a>
+
+  <a href="blog.html" class="toolbar__item" data-page="blog">
+            <span class="toolbar__icon">
+                <img width="24" height="24" src="src/news.png" alt="news"/>
+            </span>
+  </a>
+
+  <a href="chats.html" class="toolbar__item" id="toolbarChats" data-page="chats">
+    <span class="toolbar__icon">
+      <img width="24" height="24" src="src/chats.png" alt="chats"/>
+    </span>
+  </a>
+
+  <a href="statistics.html" class="toolbar__item" id="toolbarStats" data-page="stats">
+    <span class="toolbar__icon">
+      <img width="24" height="24" src="src/statistic.png" alt="statistic"/>
+    </span>
+  </a>
+
+  <a href="clients.html" class="toolbar__item" id="toolbarClients" data-page="clients" hidden>
+    <span class="toolbar__icon">
+      <img width="24" height="24" src="src/clients.png" alt="clients"/>
+    </span>
+  </a>
+
+
+  <a href="profile.html" class="toolbar__item toolbar__item--active" data-page="profile">
+    <span class="toolbar__icon">
+      <img width="24" height="24" src="src/profile.png" alt="profile"/>
+    </span>
+  </a>
+</nav>
+
+<script>
+  (function () {
+    var s = document.createElement('script');
+    s.src = 'script.js?v=' + Date.now();
+    document.body.appendChild(s);
+  })();
+</script>
+</body>
+</html>
